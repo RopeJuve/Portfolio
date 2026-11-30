@@ -2,13 +2,14 @@
 
 import { useState, type RefObject } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
+import { hasSeenLoader, markLoaderSeen } from "./loaderSession";
 import {
   shouldSkipMotion,
   signalLoaderComplete,
   useMotion,
 } from "@/lib/motion";
 
-const FAILSAFE_MS = 5000;
+const FAILSAFE_MS = 2500;
 
 export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
   const [gone, setGone] = useState(false);
@@ -32,10 +33,11 @@ export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
         setGone(true);
       };
 
-      if (shouldSkipMotion(motion)) {
+      if (shouldSkipMotion(motion) || hasSeenLoader()) {
         finish();
         return;
       }
+      markLoaderSeen();
 
       const previousOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = "hidden";
@@ -60,9 +62,9 @@ export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
         {
           autoAlpha: 1,
           y: 0,
-          duration: durationScale * 0.6,
+          duration: durationScale * 0.35,
           ease: "power3.out",
-          stagger: 0.06,
+          stagger: 0.04,
         },
         0
       );
@@ -72,7 +74,7 @@ export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
         { yPercent: 110 },
         {
           yPercent: 0,
-          duration: durationScale * 1.1,
+          duration: durationScale * 0.6,
           ease: "power3.out",
         },
         0.05
@@ -83,7 +85,7 @@ export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: durationScale * 1.5,
+          duration: durationScale * 0.6,
           ease: "power1.inOut",
           transformOrigin: "left center",
         },
@@ -94,7 +96,7 @@ export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
         counterProxy,
         {
           value: 100,
-          duration: durationScale * 1.5,
+          duration: durationScale * 0.6,
           ease: "power1.inOut",
           onUpdate: () => {
             counter.textContent = String(Math.round(counterProxy.value)).padStart(
@@ -110,34 +112,34 @@ export const useLoader = (overlayRef: RefObject<HTMLDivElement | null>) => {
         [wordmark, counter],
         {
           yPercent: -110,
-          duration: durationScale * 0.7,
+          duration: durationScale * 0.35,
           ease: "power3.inOut",
         },
-        1.7
+        0.7
       );
 
       timeline.to(
         [track, meta],
         {
           autoAlpha: 0,
-          duration: durationScale * 0.4,
+          duration: durationScale * 0.25,
           ease: "power2.out",
         },
-        1.7
+        0.7
       );
 
       timeline.add(() => {
         signalLoaderComplete();
-      }, 2.0);
+      }, 0.85);
 
       timeline.to(
         overlay,
         {
           clipPath: "inset(100% 0 0 0)",
-          duration: durationScale * 0.95,
+          duration: durationScale * 0.45,
           ease: "power3.inOut",
         },
-        2.0
+        0.85
       );
 
       return () => {

@@ -63,6 +63,11 @@
 }
 
 @layer components {
+  /* Set by LOADER_SEEN_SCRIPT once the Loader has played this session. */
+  .loader-seen .loader-overlay {
+    display: none !important;
+  }
+
   .split-text {
     text-wrap: unset;
   }

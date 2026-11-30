@@ -2,6 +2,7 @@ import AppShell from "@/components/AppShell/AppShell";
 import { data } from "@/data";
 import { discoverSite } from "@/lib/siteDiscovery";
 import type { Metadata } from "next";
+import { LOADER_SEEN_SCRIPT } from "@/components/Loader/loaderSession";
 import "./globals.css";
 import { Archivo, Source_Serif_4 } from "next/font/google";
 
@@ -47,10 +48,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // The loader-seen script below may add a class to <html> before hydration.
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${archivo.variable} ${sourceSerif4.variable} bg-bone font-sans text-ink`}
       >
+        <script dangerouslySetInnerHTML={{ __html: LOADER_SEEN_SCRIPT }} />
         <noscript>
           <style>{`.loader-overlay{display:none!important}`}</style>
         </noscript>
