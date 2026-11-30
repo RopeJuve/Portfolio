@@ -2,11 +2,8 @@
 
 import type { RefObject } from "react";
 import { gsap, useGSAP, SplitText, ScrollTrigger } from "@/lib/gsap";
-import {
-  onLoaderComplete,
-  shouldSkipMotion,
-  useMotion,
-} from "@/lib/motion";
+import { shouldSkipMotion, useMotion } from "@/lib/motion";
+import { releaseHeroIntro, shouldPlayHeroIntro } from "./introGate";
 
 export const useHeroIntro = (sectionRef: RefObject<HTMLElement | null>) => {
   const { motion, durationScale } = useMotion();
@@ -32,12 +29,12 @@ export const useHeroIntro = (sectionRef: RefObject<HTMLElement | null>) => {
         return;
       }
 
-      if (shouldSkipMotion(motion)) {
-        return onLoaderComplete(() => undefined);
+      if (shouldSkipMotion(motion) || !shouldPlayHeroIntro()) {
+        releaseHeroIntro();
+        return;
       }
 
       let cancelled = false;
-      let unsubscribe: () => void = () => undefined;
       const snapshots = new Map<Element, string | null>();
       const track = (el: Element) => {
         if (!snapshots.has(el)) snapshots.set(el, el.getAttribute("style"));
@@ -136,9 +133,10 @@ export const useHeroIntro = (sectionRef: RefObject<HTMLElement | null>) => {
       const armIntro = () => {
         if (cancelled) return;
         playTitle();
-        unsubscribe = onLoaderComplete(() => {
-          if (!cancelled) intro.play();
-        });
+        // Start states are now inline styles, so the CSS gate can lift.
+        releaseHeroIntro();
+        intro.play();
+        requestAnimationFrame(() => ScrollTrigger.refresh());
       };
 
       if (document.fonts.status === "loaded") {
@@ -149,8 +147,8 @@ export const useHeroIntro = (sectionRef: RefObject<HTMLElement | null>) => {
 
       return () => {
         cancelled = true;
-        unsubscribe();
         intro.kill();
+        releaseHeroIntro();
         titleEl.innerHTML = titleHtml;
         const targets = Array.from(snapshots.keys());
         if (targets.length) gsap.set(targets, { clearProps: "all" });

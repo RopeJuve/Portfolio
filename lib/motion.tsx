@@ -68,28 +68,6 @@ export const prefersReducedMotion = () => {
 export const shouldSkipMotion = (motion: MotionMode) =>
   motion === "Off" || prefersReducedMotion();
 
-const loaderListeners = new Set<() => void>();
-let loaderComplete = false;
-
-export const onLoaderComplete = (callback: () => void) => {
-  if (loaderComplete) {
-    callback();
-    return () => undefined;
-  }
-  loaderListeners.add(callback);
-  return () => {
-    loaderListeners.delete(callback);
-  };
-};
-
-export const signalLoaderComplete = () => {
-  if (loaderComplete) return;
-  loaderComplete = true;
-  loaderListeners.forEach((callback) => callback());
-  loaderListeners.clear();
-  requestAnimationFrame(() => ScrollTrigger.refresh());
-};
-
 type SessionConfig = {
   motion: MotionMode;
   imageReveal: ImageReveal;
