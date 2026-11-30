@@ -10,7 +10,7 @@ export const data: HomeData = {
     tablet: "/images/hero-tablet.webp",
     desktop: "/images/hero-desktop.webp",
   },
-  profileImage: "/images/profile.png",
+  profileImage: "/images/profile.webp",
   techStack: [
     {
       label: "Frontend",
@@ -77,7 +77,7 @@ export const data: HomeData = {
       description:
         "The Hacker News Project is a React-based web app that displays the latest Tech News, styled with Tailwind CSS and fetching data from the Hacker News API. Users can browse top stories in a clean, responsive interface.",
       techNames: ["React", "Java Script", "Tailwind", "API"],
-      projectImg: "/images/hacker-news.png",
+      projectImg: "/images/hacker-news.webp",
       gitHubLink: "https://github.com/RopeJuve/hacker-news.git",
       siteLink: "https://hacker-news-wbs.netlify.app/",
     },
@@ -86,7 +86,7 @@ export const data: HomeData = {
       description:
         "IP Tracker is a web application that offers comprehensive information about any IP address. Utilizing React, Tailwind CSS, and React-Leaflet, it retrieves IP and country data from APIs and presents the location on an interactive map",
       techNames: ["React", "Java Script", "Tailwind", "API"],
-      projectImg: "/images/ip-tracker.png",
+      projectImg: "/images/ip-tracker.webp",
       gitHubLink: "https://github.com/RopeJuve/ip-location.git",
       siteLink: "https://ip-tracker-wbs.netlify.app/",
     },
@@ -95,7 +95,7 @@ export const data: HomeData = {
       description:
         "Multi-page Figma conversion made using a Frontend Mentor design files. Responsive across devices.",
       techNames: ["React", "Java Script", "Sass", "Redux"],
-      projectImg: "/images/Laptop.png",
+      projectImg: "/images/Laptop.webp",
       gitHubLink:
         "https://github.com/RopeJuve/audiophile-e-commerce-website.git",
       siteLink: "https://audiophile-rope.netlify.app/",
@@ -105,7 +105,7 @@ export const data: HomeData = {
       description:
         "Landing page for Yoga Course. Figma conversion made using UIHUT design files. Responsive across devices.",
       techNames: ["React", "Java Script", "css"],
-      projectImg: "/images/yoga.png",
+      projectImg: "/images/yoga.webp",
       gitHubLink: "https://github.com/RopeJuve/YogaCourse.git",
       siteLink: "https://yoga-course.netlify.app/",
     },
@@ -114,7 +114,7 @@ export const data: HomeData = {
       description:
         "Figma conversion made using a Frontend Mentor design files. Responsive across devices.",
       techNames: ["React", "Java Script", "css"],
-      projectImg: "/images/space.png",
+      projectImg: "/images/space.webp",
       gitHubLink: "https://github.com/RopeJuve/space-tourism.git",
       siteLink: "https://space-tourism-vite-react.netlify.app/",
     },
@@ -123,7 +123,7 @@ export const data: HomeData = {
       description:
         "Product-page Figma conversion made using a Frontend Mentor design files. Responsive across devices.",
       techNames: ["React", "Java Script", "css"],
-      projectImg: "/images/productPage.png",
+      projectImg: "/images/productPage.webp",
       gitHubLink: "https://github.com/RopeJuve/product-page.git",
       siteLink: "https://e-commerce-product-page-challenge.netlify.app/",
     },

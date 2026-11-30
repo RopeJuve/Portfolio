@@ -24,6 +24,10 @@ const About = ({ title, aboutMe, socialLinks, profileImage }: AboutProps) => {
             <img
               src={profileImage}
               alt="Robert Shterjov"
+              width={640}
+              height={960}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full origin-[center_18%] object-cover object-[center_18%]"
             />
           </div>

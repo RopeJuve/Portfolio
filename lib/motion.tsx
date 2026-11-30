@@ -252,7 +252,9 @@ export const maskReveal = (
     return SplitText.create(heading, {
       type: "lines",
       mask: "lines",
-      aria: "auto",
+      // aria-label is prohibited on generic elements (div/span/p); only
+      // headings may carry it, so leave plain text to be read as-is.
+      aria: /^H[1-6]$/.test(heading.tagName) ? "auto" : "none",
       autoSplit: true,
       onSplit(self) {
         padSplitMasks(self.masks as Element[] | undefined);

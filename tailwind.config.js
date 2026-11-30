@@ -10,7 +10,7 @@ module.exports = {
         bone: "#f0f0f0",
         ink: "#2a2a2a",
         paper: "#fafafa",
-        mute: "#8f8f88",
+        mute: "#6c6c65",
         stone: "#e6e4e0",
         primary: {
           DEFAULT: "hsl(var(--primary))",

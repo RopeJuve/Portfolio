@@ -25,6 +25,8 @@ const GradedPhoto = ({ src, alt, className }: GradedPhotoProps) => {
       src={src}
       alt={alt}
       className={cn(className)}
+      loading="lazy"
+      decoding="async"
       onError={handleError}
     />
   );

@@ -23,11 +23,10 @@ const NavBar = ({ navLinks }: NavBarProps) => {
       <Container className="flex items-center justify-between">
         <a
           href="#home"
-          aria-label="Home"
-          tabIndex={0}
           className="text-[0.875rem] text-ink hover:text-black"
         >
           <Wordmark className="text-[0.875rem]" />
+          <span className="sr-only"> — home</span>
         </a>
         <div className="flex items-center gap-[1.8125rem]">
           <NavMenuLinks variant="nav-links" links={navLinks} />
