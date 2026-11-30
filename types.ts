@@ -90,11 +90,9 @@ export type ContactProps = Pick<HomeData, "contactMe" | "contactLocale"> & {
 
 export type FooterProps = Pick<HomeData, "footerName" | "footerRole">;
 
-export type LoaderProps = Pick<HomeData, "footerRole" | "contactLocale">;
-
 export type NavBarProps = Pick<HomeData, "navLinks">;
 
 export type ChromeProps = Pick<
     HomeData,
-    "footerName" | "footerRole" | "contactLocale" | "navLinks"
+    "footerName" | "footerRole" | "navLinks"
 >;

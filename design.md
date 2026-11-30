@@ -296,29 +296,25 @@ el.addEventListener('mouseleave', () => { gsap.set(inner, { yPercent: 50 }); to(
 
 **Thumbnail push-in** — work images scale `1 → 1.06` over 0.9s `power3.out` on card hover. This is the only hover transform in the system; everything else is `color` only.
 
-### Loading screen
+### Hero intro (no loading screen)
 
-A bone overlay at `z-50` that is **present in the markup, not injected** — it must paint on the first frame, before fonts or images resolve.
+There is **no loading overlay**. The hero photo is the page's LCP element and must paint on the first frame, so nothing may cover or hide it. (A bone overlay with a wordmark and `000 → 100` counter was tried and removed: it blanked the first ~1.5s and cost PageSpeed Speed Index.)
 
-Layout: meta row pinned top (role left, `GERMANY · CET` right) under a hairline; the wordmark bottom-left at display scale with a 3-digit counter `000 → 100` bottom-right; a 1px `stone` track beneath, filled by an `ink` bar `scaleX: 0 → 1`.
-
-Sequence (≈2.9s total):
+The photo paints immediately; the copy rises in over it once fonts are ready:
 
 | Time | Beat |
 |---|---|
-| 0.00 | Meta row fades up, `stagger: 0.06` |
-| 0.05 | Wordmark rises from mask `yPercent: 110 → 0`, `power3.out` |
-| 0.10 | Counter + bar run together, 1.5s, `power1.inOut` |
-| ~1.7 | Wordmark and counter exit upward `yPercent: -110`; track and meta fade |
-| ~2.0 | Overlay clips away upward: `inset(0 0 0 0) → inset(100% 0 0 0)`, 0.95s `power3.inOut` |
-| on complete | Overlay removed, scroll unlocked, hero timeline plays |
+| 0.00 | Photo settles `scale: 1.06 → 1`, 1.2s `power3.out` |
+| 0.05 | h1 lines rise from masks `yPercent: 110 → 0`, `stagger: 0.08` |
+| 0.15 | Eyebrow fades up |
+| 0.35 | Serif lead fades up |
+| 0.50 | Pills fade up |
 
 Rules:
-- The counter is animated from a proxy object, never tied to real asset progress — fake honesty beats a stalling number.
-- Lock scroll with `documentElement.style.overflow = 'hidden'` for the overlay's life; always restore in cleanup.
-- Ship a **failsafe timeout** (5s) that removes the overlay even if GSAP never loads, and hide it immediately when `motion: 'Off'` or reduced motion is set.
-- The hero timeline is built `paused: true` and played by the overlay's `onComplete`, so the reveal reads as one continuous move.
-- No spinner, no percentage ring, no logo animation, no "Loading…" copy.
+- The copy is hidden from the first frame by an inline `<html>` class (`hero-intro-pending`, see `components/Hero/introGate.ts`), never by a client-side `set` after hydration — otherwise it flashes visible, hides, then animates in.
+- The photo is never part of that gate.
+- The inline script skips the gate under reduced motion, and a **4s failsafe** lifts it if the JS bundle never runs. With JS disabled the script doesn't run, so the copy is simply visible.
+- No spinner, no percentage ring, no counter, no "Loading…" copy.
 
 ### Scroll progress
 
@@ -354,7 +350,7 @@ Expose motion as props so it can be tuned or killed: `motion: 'Full' | 'Subtle' 
 
 ## 9. Sections in order
 
-0. **Loader** (§8) — bone overlay in the markup, wordmark + counter + fill bar, clips away upward into the hero. Above it for the page's whole life: the 1px scroll-progress bar, fixed at `top-0`.
+0. **Scroll progress** (§8) — the 1px bar, fixed at `top-0` for the page's whole life. There is no loader: the hero paints on the first frame (§8, Hero intro).
 1. **Header** — **sticky** at `top-0`, `z-50`, full-bleed `bone` background so nothing shows through the full-bleed hero beneath it, `py-5`, `border-b border-ink`. Wordmark left; nav right (`Work · Services · Stack · About · Contact` in `text-micro`) with `CV` as a dark pill.
 2. **Hero** — full-bleed graded photo, scrim, eyebrow → `text-display` h1 → serif lead → two pills. Copy pinned top-left.
 3. **Work** — h2 + `06 PROJECTS · 2023–2024` over a rule; 2-up grid. Each: tech eyebrow, h3, `aspect-[4/3]` image, body, Live/GitHub pills.

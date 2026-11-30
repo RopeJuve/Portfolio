@@ -63,9 +63,12 @@
 }
 
 @layer components {
-  /* Set by LOADER_SEEN_SCRIPT once the Loader has played this session. */
-  .loader-seen .loader-overlay {
-    display: none !important;
+  /* Set by HERO_INTRO_SCRIPT until useHeroIntro takes over the hero copy. */
+  .hero-intro-pending [data-hero-eyebrow],
+  .hero-intro-pending [data-hero-title],
+  .hero-intro-pending [data-hero-lead],
+  .hero-intro-pending [data-hero-actions] {
+    visibility: hidden;
   }
 
   .split-text {
