@@ -272,3 +272,30 @@ describe("siteDiscovery — JSON-LD graph", () => {
     }
   });
 });
+
+describe("siteDiscovery — llms.txt", () => {
+  const lines = result.llmsTxt.split("\n");
+
+  it("starts with exactly one H1 naming the author", () => {
+    expect(lines[0]).toBe("# Robert Shterjov");
+    expect(lines.filter((line) => /^# /.test(line))).toHaveLength(1);
+  });
+
+  it("has a blockquote summary from the document description", () => {
+    expect(result.llmsTxt).toContain(`> ${data.documentDescription}`);
+  });
+
+  it("links every project's live site", () => {
+    for (const project of data.projects) {
+      expect(result.llmsTxt).toContain(`](${project.siteLink})`);
+    }
+  });
+
+  it("links contact, CV, and every social link with absolute URLs", () => {
+    expect(result.llmsTxt).toContain(`(${ORIGIN}/#contact)`);
+    expect(result.llmsTxt).toMatch(/\(https:\/\/robert-shterjov\.dev\/assets\/.+\.pdf\)/);
+    for (const link of data.socialLinks) {
+      expect(result.llmsTxt).toContain(`](${link.href})`);
+    }
+  });
+});

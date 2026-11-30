@@ -46,6 +46,8 @@ export interface SiteDiscoveryResult {
   robots: SiteRobots;
   sitemapEntries: SitemapEntry[];
   jsonLd: Record<string, unknown>;
+  /** Markdown for /llms.txt (https://llmstxt.org) */
+  llmsTxt: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -135,6 +137,60 @@ const buildFaqPageNode = (faq: FaqItem[]): Record<string, unknown> => ({
   })),
 });
 
+const CV_PATH = "/assets/RobertShterjovCV09_24.pdf";
+
+// https://llmstxt.org: H1 name, blockquote summary, then H2 sections of links.
+const buildLlmsTxt = (homeData: HomeData, origin: string): string => {
+  const services = homeData.services.map(
+    (service) => `- **${service.title}**: ${service.description}`
+  );
+  const projects = homeData.projects.map(
+    (project) =>
+      `- [${project.projectName}](${project.siteLink}): ${project.description} ` +
+      `Built with ${project.techNames.join(", ")}. Source: ${project.gitHubLink}`
+  );
+  const stack = homeData.techStack.map(
+    (row) => `- **${row.label}**: ${row.technologies.join(", ")}`
+  );
+  const contact = [
+    `- [Contact form](${origin}/#contact): ${homeData.contactMe}`,
+    `- [CV (PDF)](${origin}${CV_PATH})`,
+    ...homeData.socialLinks.map((link) => `- [${link.label}](${link.href})`),
+  ];
+  const faq = homeData.faq.map((item) => `- **${item.question}** ${item.answer}`);
+
+  return [
+    "# Robert Shterjov",
+    "",
+    `> ${homeData.documentDescription}`,
+    "",
+    ...homeData.aboutMe,
+    "",
+    `Availability: ${homeData.availability}.`,
+    "",
+    "## Services",
+    "",
+    ...services,
+    "",
+    "## Work",
+    "",
+    ...projects,
+    "",
+    "## Stack",
+    "",
+    ...stack,
+    "",
+    "## Contact",
+    "",
+    ...contact,
+    "",
+    "## Optional",
+    "",
+    ...faq,
+    "",
+  ].join("\n");
+};
+
 // ---------------------------------------------------------------------------
 // Main discovery function
 // ---------------------------------------------------------------------------
@@ -205,5 +261,7 @@ export const discoverSite = (
     ],
   };
 
-  return { documentMetadata, robots, sitemapEntries, jsonLd };
+  const llmsTxt = buildLlmsTxt(homeData, origin);
+
+  return { documentMetadata, robots, sitemapEntries, jsonLd, llmsTxt };
 };
