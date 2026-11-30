@@ -22,6 +22,8 @@ const Hero = ({ eyebrow, title, subTitle, heroImage }: HeroProps) => {
           <img
             src={heroImage.mobile}
             alt="Robert Shterjov"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-[75%_12%] md:object-[85%_12%] lg:object-[90%_12%]"
           />
         </picture>

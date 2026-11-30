@@ -15,7 +15,7 @@ Only greys. Never introduce a brand hue, accent color, or gradient.
 | `bone` | `#f0f0f0` | Page background, card background |
 | `ink` | `#2a2a2a` | All text, all hairlines, dark button/monogram fill |
 | `paper` | `#fafafa` | Text on ink, light chip fill |
-| `mute` | `#8f8f88` | Secondary/meta text only (never body copy) |
+| `mute` | `#6c6c65` | Secondary/meta text only (never body copy) |
 | `stone` | `#e6e4e0` | Image placeholder behind photos |
 | `black` | `#000000` | Link hover only |
 
@@ -28,7 +28,7 @@ theme: {
       bone:  '#f0f0f0',
       ink:   '#2a2a2a',
       paper: '#fafafa',
-      mute:  '#8f8f88',
+      mute:  '#6c6c65',
       stone: '#e6e4e0',
     },
   },
@@ -46,7 +46,7 @@ shadcn `globals.css` — map the CSS variables so components inherit the system 
   --primary: 0 0% 16.5%;         /* ink    */
   --primary-foreground: 0 0% 98%;/* paper  */
   --muted: 0 0% 90%;
-  --muted-foreground: 0 0% 56%;  /* mute   */
+  --muted-foreground: 0 0% 42%;  /* mute   */
   --border: 0 0% 16.5%;          /* hairlines are ink, not a tint */
   --input: 0 0% 16.5%;
   --ring: 0 0% 16.5%;
